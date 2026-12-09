@@ -1,0 +1,37 @@
+[
+  {
+    "province":"Central Kalimantan",
+    "reference_date":"2026-11-30",
+    "predicted_hotspots_7d":63.6,
+    "risk_level":"Sedang",
+    "urgency_score":27.03
+  },
+  {
+    "province":"South Sumatra",
+    "reference_date":"2026-11-30",
+    "predicted_hotspots_7d":36.9,
+    "risk_level":"Rendah",
+    "urgency_score":18.09
+  },
+  {
+    "province":"West Kalimantan",
+    "reference_date":"2026-11-30",
+    "predicted_hotspots_7d":32.3,
+    "risk_level":"Rendah",
+    "urgency_score":15.85
+  },
+  {
+    "province":"Jambi",
+    "reference_date":"2026-11-30",
+    "predicted_hotspots_7d":27.3,
+    "risk_level":"Rendah",
+    "urgency_score":13.39
+  },
+  {
+    "province":"Riau",
+    "reference_date":"2026-11-30",
+    "predicted_hotspots_7d":26.9,
+    "risk_level":"Rendah",
+    "urgency_score":13.17
+  }
+]

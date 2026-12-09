@@ -1,0 +1,5 @@
+- **Nama Dataset:** Indonesia Fire Hotspots (NASA FIRMS, daily)
+- **Sumber & Pengunggah:** Kaggle (`danielaijdkx`) — bersumber dari NASA FIRMS
+- **Lisensi:** Creative Commons Attribution 4.0 International (CC BY 4.0)
+- **DVC MD5 Hash:** `940fd58a4098f128ab3ff8015dfbe05d`
+- **Provinsi Fokus Gambut:** Riau, Jambi, South Sumatra, West Kalimantan, Central Kalimantan
