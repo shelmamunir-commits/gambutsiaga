@@ -1,0 +1,6 @@
+outs:
+- md5: 940fd58a4098f128ab3ff8015dfbe05d
+  size: 4559155
+  isexec: true
+  hash: md5
+  path: daily_province.csv
