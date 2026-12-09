@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 mlops/mlruns/
 data/processed/*.parquet
+mlruns/
