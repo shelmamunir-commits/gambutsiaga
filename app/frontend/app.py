@@ -1,4 +1,4 @@
-﻿import os
+import os
 import json
 import base64
 import requests
@@ -476,7 +476,7 @@ try:
         with st.expander("🔍 Mengapa Skor & Warna Tiap Provinsi Berbeda? (Klik untuk Baca Parameter & Inspeksi Provinsi)", expanded=True):
             c_param1, c_param2, c_param3 = st.columns(3)
             c_param1.info("**1. Tren Historis Satelit (Hist/Hari)**\n\nRata-rata titik panas harian NASA FIRMS 7 hari terakhir (oll_mean_7). Makin tinggi titik awal, makin besar proyeksi 7 hari.")
-            c_param2.warning("**2. Faktor Musim Kemarau (1.65x vs  .72x)**\n\nBulan Agustus–Oktober memicu kekeringan gambut sehingga prediksi dikalikan **1.65x**.")
+            c_param2.warning("**2. Faktor Musim Kemarau (1.65x vs .72x)**\n\nBulan Agustus–Oktober memicu kekeringan gambut sehingga prediksi dikalikan **1.65x**.")
             c_param3.error("**3. Bobot Ekosistem Gambut (1.45x vs 1.0x)**\n\nProvinsi bergambut mendapat pengali urgensi **1.45x** karena api bawah tanah sulit dipadamkan.")
 
             inspected_prov = st.selectbox("Pilih Provinsi untuk Melihat Rincian Penyebabnya:", filtered_df["province"].tolist())
