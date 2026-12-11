@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 import time
 from typing import Dict, List
@@ -95,7 +95,6 @@ def predict(payload: PredictRequest):
             df_in = pd.DataFrame([row])[FEATURE_COLS]
             pred_val = float(np.clip(MODEL.predict(df_in)[0], 0.0, None))
         else:
-            # Fallback deterministik memakai fitur rolling mean jika MLflow belum terhubung
             roll_7 = payload.features.get("roll_mean_7", 0.0)
             is_peak = payload.features.get("is_peak_season", 0)
             factor = 1.25 if is_peak == 1 else 1.0
