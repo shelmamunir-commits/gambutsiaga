@@ -1,11 +1,4 @@
-<<<<<<< Updated upstream
 apiVersion: v1
 kind: Namespace
 metadata:
   name: gambutsiaga
-=======
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: gambutsiaga
->>>>>>> Stashed changes
