@@ -537,10 +537,10 @@ try:
                 )
 
         # Panel Penjelasan Parameter untuk Pengguna (Explainability)
-        with st.expander("?? Mengapa Skor & Warna Tiap Provinsi Berbeda? (Klik untuk Baca Parameter & Inspeksi Provinsi)", expanded=True):
+        with st.expander("🔍 Mengapa Skor & Warna Tiap Provinsi Berbeda? (Klik untuk Baca Parameter & Inspeksi Provinsi)", expanded=True):
             c_param1, c_param2, c_param3 = st.columns(3)
             c_param1.info("**1. Tren Historis Satelit (`Hist/Hari`)**\n\nRata-rata titik panas harian NASA FIRMS 7 hari terakhir (`roll_mean_7`). Makin tinggi titik awal, makin besar proyeksi 7 hari.")
-            c_param2.warning("**2. Faktor Musim Kemarau (`1.65x` vs `0.72x`)**\n\nBulan Agustus?Oktober memicu kekeringan gambut sehingga prediksi dikalikan **1.65x**.")
+            c_param2.warning("**2. Faktor Musim Kemarau (`1.65x` vs `0.72x`)**\n\nBulan Agustus–Oktober memicu kekeringan gambut sehingga prediksi dikalikan **1.65x**.")
             c_param3.error("**3. Bobot Ekosistem Gambut (`1.45x` vs `1.0x`)**\n\nProvinsi bergambut mendapat pengali urgensi **1.45x** karena api bawah tanah sulit dipadamkan.")
 
             inspected_prov = st.selectbox("Pilih Provinsi untuk Melihat Rincian Penyebabnya:", filtered_df["province"].tolist())
@@ -548,10 +548,10 @@ try:
             st.markdown(
                 f"""
                 <div class="explain-card">
-                    <b>?? Diagnosis Risiko ? {p_row['province']} ({p_row['risk_level']} ? Skor {p_row['urgency_score']})</b><br>
+                    <b>📌 Diagnosis Risiko — {p_row['province']} ({p_row['risk_level']} • Skor {p_row['urgency_score']})</b><br>
                     <span style="font-size:0.9rem; color:#354f3d;">{p_row.get('reason', '')}</span><br>
                     <span style="font-size:0.82rem; color:#64748b;">
-                        Rumus: <code>Prediksi 7H ({p_row['predicted_hotspots_7d']}) ? Bobot Gambut ({p_row.get('peat_multiplier', 1.0)}x) ? 4.2 = {p_row['urgency_score']}</code>
+                        Rumus: <code>Prediksi 7H ({p_row['predicted_hotspots_7d']}) × Bobot Gambut ({p_row.get('peat_multiplier', 1.0)}x) × 4.2 = {p_row['urgency_score']}</code>
                     </span>
                 </div>
                 """,
@@ -579,13 +579,13 @@ try:
                 aksi = "Pemantauan rutin dashboard satelit NASA FIRMS dan kesiapsiagaan posko wilayah."
 
             st.info(
-                f"**{row['province']}** ? Status: **{lvl}** (Skor: `{row['urgency_score']}` | Prediksi: `{row['predicted_hotspots_7d']} hotspot`)\n\n"
-                f"?? **Diagnosis:** {row.get('reason', '')}\n\n"
-                f"?? **Tindakan:** {aksi}"
+                f"**{row['province']}** — Status: **{lvl}** (Skor: `{row['urgency_score']}` | Prediksi: `{row['predicted_hotspots_7d']} hotspot`)\n\n"
+                f"📊 **Diagnosis:** {row.get('reason', '')}\n\n"
+                f"👉 **Tindakan:** {aksi}"
             )
 
 except Exception as err:
     st.error(
         f"Gagal terhubung ke backend-api ({BACKEND_URL}): {err}\n\n"
-        "?? **Solusi:** Pastikan terminal `model-service` (port 8001) dan `backend-api` (port 8000) menyala!"
+        "💡 **Solusi:** Pastikan terminal `model-service` (port 8001) dan `backend-api` (port 8000) menyala!"
     )
