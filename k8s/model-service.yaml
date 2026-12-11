@@ -15,17 +15,13 @@ spec:
     spec:
       containers:
         - name: model-service
-          image: gambutsiaga/model-service:latest
+          image: ghcr.io/shelmamunir-commits/gambutsiaga-model-service:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8001
           envFrom:
             - configMapRef:
                 name: gambutsiaga-config
-          volumeMounts:
-            - name: mlflow-storage
-              mountPath: /mlflow
-              readOnly: true
           resources:
             requests:
               cpu: 250m
@@ -33,20 +29,25 @@ spec:
             limits:
               cpu: 500m
               memory: 512Mi
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8001
+            periodSeconds: 5
+            failureThreshold: 36
           readinessProbe:
-            tcpSocket:
+            httpGet:
+              path: /health
               port: 8001
-            initialDelaySeconds: 15
             periodSeconds: 10
+            timeoutSeconds: 3
           livenessProbe:
-            tcpSocket:
+            httpGet:
+              path: /health
               port: 8001
-            initialDelaySeconds: 30
             periodSeconds: 15
-      volumes:
-        - name: mlflow-storage
-          persistentVolumeClaim:
-            claimName: mlflow-pvc
+            timeoutSeconds: 5
+            failureThreshold: 4
 ---
 apiVersion: v1
 kind: Service
