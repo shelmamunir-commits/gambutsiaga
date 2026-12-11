@@ -3,3 +3,5 @@ __pycache__/
 mlops/mlruns/
 data/processed/*.parquet
 mlruns/
+
+venv/

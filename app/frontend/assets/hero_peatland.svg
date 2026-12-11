@@ -1,0 +1,61 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8f0f8"/>
+      <stop offset="100%" stop-color="#f2f7ec"/>
+    </linearGradient>
+    <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8d59d"/>
+      <stop offset="100%" stop-color="#7eb872"/>
+    </linearGradient>
+    <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8cc47e"/>
+      <stop offset="100%" stop-color="#5d9c53"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="360" fill="url(#sky)"/>
+  <!-- Awan lembut -->
+  <g fill="#ffffff" opacity="0.75">
+    <circle cx="220" cy="70" r="26"/><circle cx="250" cy="65" r="34"/><circle cx="285" cy="72" r="24"/>
+    <circle cx="1140" cy="65" r="24"/><circle cx="1172" cy="58" r="32"/><circle cx="1205" cy="68" r="22"/>
+  </g>
+  <!-- Bukit belakang -->
+  <path d="M0,210 Q320,120 720,185 T1440,165 L1440,360 L0,360 Z" fill="url(#hill1)"/>
+  <!-- Menara pantau karhutla -->
+  <g stroke="#6b4f3a" stroke-width="4" fill="none">
+    <line x1="455" y1="185" x2="470" y2="95"/>
+    <line x1="505" y1="185" x2="490" y2="95"/>
+    <line x1="460" y1="155" x2="500" y2="155"/>
+    <line x1="465" y1="125" x2="495" y2="125"/>
+  </g>
+  <rect x="458" y="72" width="44" height="24" rx="4" fill="#d9a066" stroke="#5c402c" stroke-width="3"/>
+  <polygon points="452,72 480,52 508,72" fill="#4f7942" stroke="#36542d" stroke-width="3"/>
+  <!-- Drone pemantau -->
+  <g transform="translate(655, 58)">
+    <rect x="14" y="10" width="24" height="10" rx="5" fill="#374151"/>
+    <line x1="4" y1="12" x2="48" y2="12" stroke="#1f2937" stroke-width="3"/>
+    <ellipse cx="6" cy="8" rx="10" ry="2.5" fill="#64748b"/>
+    <ellipse cx="46" cy="8" rx="10" ry="2.5" fill="#64748b"/>
+    <circle cx="26" cy="18" r="3" fill="#ef4444"/>
+  </g>
+  <!-- Bukit depan & kanal gambut -->
+  <path d="M0,245 Q420,175 880,235 T1440,210 L1440,360 L0,360 Z" fill="url(#hill2)"/>
+  <path d="M0,295 Q360,255 720,295 T1440,275 L1440,340 Q1080,365 720,335 T0,340 Z" fill="#67b7d1" opacity="0.88"/>
+  <!-- Jembatan kayu sekat kanal -->
+  <rect x="330" y="272" width="68" height="44" rx="4" fill="#b07d4f" stroke="#5c402c" stroke-width="2.5"/>
+  <line x1="330" y1="283" x2="398" y2="283" stroke="#5c402c" stroke-width="2"/>
+  <line x1="330" y1="294" x2="398" y2="294" stroke="#5c402c" stroke-width="2"/>
+  <line x1="330" y1="305" x2="398" y2="305" stroke="#5c402c" stroke-width="2"/>
+  <!-- Pepohonan hijau minimalis -->
+  <g fill="#3f7d3a" stroke="#295426" stroke-width="2">
+    <polygon points="90,235 120,145 150,235"/><rect x="115" y="235" width="10" height="22" fill="#6b4f3a"/>
+    <polygon points="155,245 182,165 209,245"/><rect x="177" y="245" width="10" height="20" fill="#6b4f3a"/>
+    <polygon points="1240,225 1272,135 1304,225"/><rect x="1267" y="225" width="10" height="22" fill="#6b4f3a"/>
+    <polygon points="1315,240 1345,155 1375,240"/><rect x="1340" y="240" width="10" height="20" fill="#6b4f3a"/>
+  </g>
+  <!-- Tenda posko siaga -->
+  <polygon points="1030,225 1075,172 1120,225" fill="#f4e8c1" stroke="#6b5b3e" stroke-width="2.5"/>
+  <polygon points="1062,225 1075,195 1088,225" fill="#7c5e3c"/>
+  <!-- Lengkungan putih bawah -->
+  <path d="M0,332 Q720,375 1440,332 L1440,360 L0,360 Z" fill="#f7f9f2"/>
+</svg>

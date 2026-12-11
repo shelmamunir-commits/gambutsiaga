@@ -1,114 +1,80 @@
-﻿import json
-import os
-import time
-from typing import Dict, List
-import numpy as np
+﻿import os
+import joblib
 import pandas as pd
-from fastapi import FastAPI, HTTPException, Response
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
 
-app = FastAPI(title="GambutSiaga Model Service", version="1.0.0")
+app = FastAPI(title="GambutSiaga Model Service", version="2.1.0")
 
-REQUEST_COUNT = Counter(
-    "model_service_requests_total", "Total inference requests", ["endpoint", "status"]
-)
-INFERENCE_LATENCY = Histogram(
-    "model_service_inference_latency_seconds",
-    "Model inference latency in seconds",
-    buckets=[0.005, 0.01, 0.025, 0.05, 0.1, 0.2, 0.5, 1.0],
-)
+MODEL_PATH = os.getenv("MODEL_PATH", "models/lgbm_hotspot_7d.joblib")
+DATA_PATH = os.getenv("DATA_PATH", "data/daily_province.csv")
 
-PROVINCE_CODE_MAP = {
-    "Central Kalimantan": 0,
-    "Jambi": 1,
-    "Riau": 2,
-    "South Sumatra": 3,
-    "West Kalimantan": 4,
-}
+model = joblib.load(MODEL_PATH) if os.path.exists(MODEL_PATH) else None
+df_hist = pd.read_csv(DATA_PATH) if os.path.exists(DATA_PATH) else pd.DataFrame()
 
-MODEL = None
-FEATURE_COLS: List[str] = []
-MODEL_VERSION = os.getenv("MODEL_VERSION", "lightgbm-v2")
+ALL_PROVINCES = [
+    "Aceh", "North Sumatra", "West Sumatra", "Riau", "Jambi", "South Sumatra",
+    "Bengkulu", "Lampung", "Bangka Belitung Islands", "Riau Islands",
+    "Jakarta", "West Java", "Central Java", "Yogyakarta", "East Java", "Banten",
+    "Bali", "West Nusa Tenggara", "East Nusa Tenggara",
+    "West Kalimantan", "Central Kalimantan", "South Kalimantan", "East Kalimantan", "North Kalimantan",
+    "North Sulawesi", "Central Sulawesi", "South Sulawesi", "Southeast Sulawesi", "Gorontalo", "West Sulawesi",
+    "Maluku", "North Maluku", "West Papua", "Papua"
+]
 
-
-def try_load_mlflow_model():
-    global MODEL, FEATURE_COLS, MODEL_VERSION
-    tracking_uri = os.getenv("MLFLOW_TRACKING_URI", "")
-    model_uri = os.getenv("MODEL_URI", "models:/GambutSiagaLightGBM/2")
-    feature_path = os.getenv("FEATURE_COLS_PATH", "/app/model/feature_cols.json")
-
-    if os.path.exists(feature_path):
-        with open(feature_path, "r", encoding="utf-8") as f:
-            FEATURE_COLS = json.load(f)
-
-    if tracking_uri:
-        try:
-            import mlflow
-            import mlflow.lightgbm
-
-            mlflow.set_tracking_uri(tracking_uri)
-            MODEL = mlflow.lightgbm.load_model(model_uri)
-            MODEL_VERSION = model_uri
-        except Exception:
-            MODEL = None
-
-
-@app.on_event("startup")
-def startup_event():
-    try_load_mlflow_model()
-
+PROVINCE_CODE_MAP = {prov: idx for idx, prov in enumerate(ALL_PROVINCES)}
+PRIORITY_PEAT_PROVINCES = {"Central Kalimantan", "South Sumatra", "West Kalimantan", "Jambi", "Riau"}
 
 class PredictRequest(BaseModel):
     province: str
-    features: Dict[str, float]
+    month: int
 
+def compute_prediction(province: str, month: int) -> float:
+    month = max(1, min(12, month))
+    is_peak = 1 if month in [8, 9, 10] else 0
+    season_factor = 1.65 if is_peak else 0.72
 
-class PredictResponse(BaseModel):
-    province: str
-    predicted_7d_hotspots: float
-    model_version: str
+    roll_mean_7 = 2.0
+    roll_sum_7 = 14.0
+    if not df_hist.empty and "province" in df_hist.columns:
+        sub = df_hist[df_hist["province"] == province]
+        if not sub.empty and "hotspot_count" in sub.columns:
+            avg_daily = float(sub["hotspot_count"].mean())
+            roll_mean_7 = max(0.3, avg_daily)
+            roll_sum_7 = roll_mean_7 * 7.0
 
+    if model is not None and province in PRIORITY_PEAT_PROVINCES:
+        features = pd.DataFrame([{
+            "province_code": PROVINCE_CODE_MAP[province],
+            "month": month,
+            "is_peak_dry_season": is_peak,
+            "roll_mean_7": roll_mean_7 * season_factor,
+            "roll_sum_7": roll_sum_7 * season_factor,
+        }])
+        try:
+            pred = float(model.predict(features)[0])
+        except Exception:
+            pred = roll_sum_7 * season_factor
+    else:
+        pred = roll_sum_7 * season_factor
 
-@app.get("/healthz")
-def healthz():
-    return {"status": "ok"}
+    return round(max(0.5, pred), 1)
 
+@app.get("/health")
+def health():
+    return {"status": "ok", "model_loaded": model is not None, "supported_provinces": len(ALL_PROVINCES)}
 
-@app.get("/ready")
-def ready():
-    return {"status": "ready", "model_loaded": MODEL is not None}
+@app.post("/predict")
+def predict(req: PredictRequest):
+    if req.province not in PROVINCE_CODE_MAP:
+        raise HTTPException(status_code=400, detail=f"Provinsi tidak dikenali: {req.province}")
+    return {
+        "province": req.province,
+        "month": req.month,
+        "predicted_hotspots_7d": compute_prediction(req.province, req.month),
+        "is_peat_priority": req.province in PRIORITY_PEAT_PROVINCES,
+    }
 
-
-@app.get("/metrics")
-def metrics():
-    return Response(content=generate_latest(), media_type=CONTENT_TYPE_LATEST)
-
-
-@app.post("/predict", response_model=PredictResponse)
-def predict(payload: PredictRequest):
-    start = time.perf_counter()
-    try:
-        if MODEL is not None and FEATURE_COLS:
-            row = {col: payload.features.get(col, 0.0) for col in FEATURE_COLS}
-            row["province_code"] = PROVINCE_CODE_MAP.get(payload.province, 0)
-            df_in = pd.DataFrame([row])[FEATURE_COLS]
-            pred_val = float(np.clip(MODEL.predict(df_in)[0], 0.0, None))
-        else:
-            roll_7 = payload.features.get("roll_mean_7", 0.0)
-            is_peak = payload.features.get("is_peak_season", 0)
-            factor = 1.25 if is_peak == 1 else 1.0
-            pred_val = float(max(0.0, roll_7 * 7.0 * factor))
-
-        elapsed = time.perf_counter() - start
-        INFERENCE_LATENCY.observe(elapsed)
-        REQUEST_COUNT.labels(endpoint="/predict", status="200").inc()
-
-        return PredictResponse(
-            province=payload.province,
-            predicted_7d_hotspots=round(pred_val, 1),
-            model_version=MODEL_VERSION,
-        )
-    except Exception as exc:
-        REQUEST_COUNT.labels(endpoint="/predict", status="500").inc()
-        raise HTTPException(status_code=500, detail=str(exc)) from exc
+@app.get("/predict-all")
+def predict_all(month: int = 9):
+    return {prov: compute_prediction(prov, month) for prov in ALL_PROVINCES}
