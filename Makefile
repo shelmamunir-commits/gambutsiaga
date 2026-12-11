@@ -1,7 +1,7 @@
 REGISTRY ?= ghcr.io/shelmamunir-commits
 TAG ?= latest
 
-.PHONY: up down build push deploy test sizes
+.PHONY: up down build push deploy test sizes cluster images skenario1 skenario2
 
 up:
 	docker compose -f docker/docker-compose.yml up -d --build
@@ -26,4 +26,16 @@ deploy:
 	kubectl apply -f k8s/
 
 test:
-	curl -sf http://localhost:8001/healthz && curl -sf http://localhost:8000/healthz
+	curl -sf http://localhost:8001/health && curl -sf http://localhost:8000/health
+
+cluster:
+	minikube start --driver=docker --cpus=4 --memory=6g
+	minikube addons enable metrics-server
+
+images: build
+	minikube image load $(REGISTRY)/gambutsiaga-frontend:$(TAG)
+	minikube image load $(REGISTRY)/gambutsiaga-backend-api:$(TAG)
+	minikube image load $(REGISTRY)/gambutsiaga-model-service:$(TAG)
+
+skenario1 skenario2:
+	python experiments/run.py $(subst skenario,,$@)
