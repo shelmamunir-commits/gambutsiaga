@@ -1,4 +1,4 @@
-artifact_path: /home/kaikenabug/gambutsiaga/mlops/mlruns/models/m-3b87b25aea584ab0b13af3dea63d1053/artifacts
+artifact_path: /home/kaikenabug/gambutsiaga/mlops/mlruns/models/m-efcef20b8ecd46709e206859ff1fe65f/artifacts
 flavors:
   lightgbm:
     code: null
@@ -7,10 +7,10 @@ flavors:
     model_class: lightgbm.sklearn.LGBMRegressor
     serialization_format: skops
     skops_trusted_types:
-    - lightgbm.sklearn.LGBMRegressor
     - collections.OrderedDict
-    - lightgbm.basic.Booster
     - lightgbm.sklearn.LGBMClassifier
+    - lightgbm.basic.Booster
+    - lightgbm.sklearn.LGBMRegressor
   python_function:
     data: model.skops
     env:
@@ -19,9 +19,9 @@ flavors:
     loader_module: mlflow.lightgbm
     python_version: 3.11.18
 mlflow_version: 3.18.1
-model_id: m-3b87b25aea584ab0b13af3dea63d1053
-model_size_bytes: 890802
-model_uuid: m-3b87b25aea584ab0b13af3dea63d1053
+model_id: m-efcef20b8ecd46709e206859ff1fe65f
+model_size_bytes: 890916
+model_uuid: m-efcef20b8ecd46709e206859ff1fe65f
 prompts: null
-run_id: 2050219f38724ea8b862c03a873a45f9
-utc_time_created: '2026-12-11 11:28:51.757108'
+run_id: 46e652d9c0424423bed80be1fe13055e
+utc_time_created: '2026-12-11 12:55:37.757069'
