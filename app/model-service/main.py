@@ -81,6 +81,12 @@ def compute_prediction(province: str, month: int) -> dict:
         "is_peak_dry": bool(is_peak),
     }
 
+@app.get("/ready")
+def ready():
+    if model is None:
+        raise HTTPException(status_code=503, detail="Model belum dimuat (not ready)")
+    return {"status": "ready", "model_loaded": True}
+
 @app.get("/health")
 def health():
     return {"status": "ok", "model_loaded": model is not None, "supported_provinces": len(ALL_PROVINCES)}
