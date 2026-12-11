@@ -1,0 +1,27 @@
+artifact_path: /home/kaikenabug/gambutsiaga/mlops/mlruns/models/m-3b87b25aea584ab0b13af3dea63d1053/artifacts
+flavors:
+  lightgbm:
+    code: null
+    data: model.skops
+    lgb_version: 4.7.0
+    model_class: lightgbm.sklearn.LGBMRegressor
+    serialization_format: skops
+    skops_trusted_types:
+    - lightgbm.sklearn.LGBMRegressor
+    - collections.OrderedDict
+    - lightgbm.basic.Booster
+    - lightgbm.sklearn.LGBMClassifier
+  python_function:
+    data: model.skops
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.lightgbm
+    python_version: 3.11.18
+mlflow_version: 3.18.1
+model_id: m-3b87b25aea584ab0b13af3dea63d1053
+model_size_bytes: 890802
+model_uuid: m-3b87b25aea584ab0b13af3dea63d1053
+prompts: null
+run_id: 2050219f38724ea8b862c03a873a45f9
+utc_time_created: '2026-12-11 11:28:51.757108'

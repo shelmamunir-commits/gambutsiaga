@@ -35,7 +35,7 @@ MODEL_VERSION = os.getenv("MODEL_VERSION", "lightgbm-v2")
 def try_load_mlflow_model():
     global MODEL, FEATURE_COLS, MODEL_VERSION
     tracking_uri = os.getenv("MLFLOW_TRACKING_URI", "")
-    model_uri = os.getenv("MODEL_URI", "models:/GambutSiagaLightGBM/2")
+    model_uri = os.getenv("MODEL_URI", "models:/GambutSiagaLightGBM/1")
     feature_path = os.getenv("FEATURE_COLS_PATH", "/app/model/feature_cols.json")
 
     if os.path.exists(feature_path):
