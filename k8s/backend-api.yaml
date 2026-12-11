@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: backend-api
-          image: gambutsiaga/backend-api:latest
+          image: ghcr.io/shelmamunir-commits/gambutsiaga-backend-api:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
@@ -29,16 +29,25 @@ spec:
             limits:
               cpu: 500m
               memory: 512Mi
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 5
+            failureThreshold: 36
           readinessProbe:
-            tcpSocket:
+            httpGet:
+              path: /health
               port: 8000
-            initialDelaySeconds: 10
             periodSeconds: 10
+            timeoutSeconds: 3
           livenessProbe:
-            tcpSocket:
+            httpGet:
+              path: /health
               port: 8000
-            initialDelaySeconds: 30
             periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 4
 ---
 apiVersion: v1
 kind: Service
