@@ -91,7 +91,7 @@ def load(rate):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("scenario", choices=["1", "2"])
+    ap.add_argument("scenario", choices=["1", "2", "3"])
     ap.add_argument("--rate", type=int, default=50, help="request per detik pada puncak")
     ap.add_argument("--runs", type=int, default=3)
     a = ap.parse_args()
