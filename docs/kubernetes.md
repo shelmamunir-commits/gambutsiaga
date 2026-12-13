@@ -20,6 +20,7 @@ Di terminal 1 akan terlihat pod lama dihapus dan Kubernetes membuat pod baru.
 ## Menjalankan eksperimen
     python experiments/run.py 1    # under-provisioned
     python experiments/run.py 2    # berbasis profiling, pakai HPA
+    python experiments/run.py 3 --rate 50 --runs 1
 
 Hasilnya tersimpan di `experiments/results/`. Nilai `--rate` harus sama di kedua skenario
 supaya adil untuk dibandingkan. Coba dulu dengan `--runs 1`, lalu naikkan `--rate` sampai
