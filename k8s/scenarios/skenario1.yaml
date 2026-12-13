@@ -9,5 +9,5 @@ spec:
               cpu: 100m
               memory: 128Mi
             limits:
-              cpu: 250m
+              cpu: 200m
               memory: 256Mi
