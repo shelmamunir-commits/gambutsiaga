@@ -1,7 +1,7 @@
 REGISTRY ?= ghcr.io/shelmamunir-commits
 TAG ?= latest
 
-.PHONY: up down build push deploy test sizes cluster images skenario1 skenario2
+.PHONY: up down build push deploy test sizes cluster images skenario1 skenario2 skenario3
 
 up:
 	docker compose -f docker/docker-compose.yml up -d --build
@@ -37,5 +37,5 @@ images: build
 	minikube image load $(REGISTRY)/gambutsiaga-backend-api:$(TAG)
 	minikube image load $(REGISTRY)/gambutsiaga-model-service:$(TAG)
 
-skenario1 skenario2:
-	python experiments/run.py $(subst skenario,,$@)
+skenario1 skenario2 skenario3:
+    python experiments/run.py $(subst skenario,,$@)
