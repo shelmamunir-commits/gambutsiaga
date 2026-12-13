@@ -1,4 +1,3 @@
-@"
 # 🔥 GambutSiaga Nusantara — Sistem Peringatan Dini & Prioritas Karhutla Lahan Gambut
 
 **GambutSiaga** adalah platform pemantauan dan prediksi titik panas (*hotspot*) kebakaran hutan dan lahan (karhutla) 7 hari ke depan untuk **34 provinsi di Indonesia** dengan fokus prioritas pada ekosistem lahan gambut.
