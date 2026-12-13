@@ -7,7 +7,7 @@ Sistem ini menggabungkan data historis satelit **NASA FIRMS**, pemodelan machine
 
 ---
 
-## 🏗️ Arsitektur Layanan (*Microservices*)
+## Arsitektur Layanan (*Microservices*)
 
 Proyek ini terdiri dari 3 layanan terpisah yang saling terhubung melalui REST API:
 
@@ -19,7 +19,7 @@ Proyek ini terdiri dari 3 layanan terpisah yang saling terhubung melalui REST AP
 
 ---
 
-## 🧮 Metodologi & Formula Skor Urgensi
+## Metodologi & Formula Skor Urgensi
 
 Setiap provinsi dievaluasi menggunakan tiga parameter utama yang ditampilkan secara transparan kepada pengguna:
 
@@ -37,7 +37,7 @@ $$\text{Skor Urgensi} = \text{Prediksi Hotspot 7 Hari} \times \text{Bobot Gambut
 
 ---
 
-## ✨ Fitur Utama
+## Fitur Utama
 
 * **Peta Koroplet (*Choropleth*) 34 Provinsi:** Visualisasi batas poligon seluruh provinsi di Indonesia dari Sabang sampai Merauke dengan *hover tooltip* berisi parameter dan penyebab risiko.
 * **Multi-Mode Peta:** Mendukung perpindahan langsung antara **Peta Koroplet (Poligon)**, **Peta Titik Radar**, dan **Koroplet + Citra Satelit (Esri)**.
@@ -46,11 +46,11 @@ $$\text{Skor Urgensi} = \text{Prediksi Hotspot 7 Hari} \times \text{Bobot Gambut
 
 ---
 
-## 🚀 Cara Menjalankan Secara Lokal
+## Cara Menjalankan Secara Lokal
 
 ### 1. Clone Repositori & Siapkan Virtual Environment
 ```powershell
-git clone <URL_REPO_GITHUB_ANDA>
+git clone <URL_REPO_GITHUB>
 cd gambutsiaga
 python -m venv venv
 .\venv\Scripts\Activate.ps1
