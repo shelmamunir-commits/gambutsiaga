@@ -1,4 +1,4 @@
-# Over-provisioned: 1 replika, tanpa HPA
+#under provisioned: 1 replika, tanpa HPA
 spec:
   template:
     spec:
@@ -6,8 +6,8 @@ spec:
         - name: model-service
           resources:
             requests:
-              cpu: 1000m
-              memory: 1Gi
+              cpu: 100m
+              memory: 128Mi
             limits:
-              cpu: 2000m
-              memory: 2Gi
+              cpu: 250m
+              memory: 256Mi
